@@ -439,10 +439,9 @@ nav {
 
   <div class="categories">
 
-    <button class="category-btn blue"
-    onclick="toggleNetworks()">
-      🔵 NOS RÉSEAUX 🔵
-    </button>
+<button class="category blue" onclick="show('networkPage')">
+  🔵 NOS RÉSEAUX 🔵
+</button>
 
     <button class="category-btn"
     onclick="showCategory('🫒 TOP MOUSSEUX 🫒')">
@@ -462,8 +461,6 @@ nav {
   </div>
 
   <!-- RÉSEAUX -->
-
-  <div id="networks" class="networks hidden">
 
     <a class="network-btn"
     href="https://t.me/blgindustry1"
@@ -488,6 +485,39 @@ nav {
     </button>
 
     <div id="videoGallery" class="hidden"></div>
+
+  </div>
+
+</section>
+
+<!-- PAGE RÉSEAUX -->
+<section id="networkPage" class="hidden">
+
+  <button class="back" onclick="goHome()">
+    ‹ RETOUR
+  </button>
+
+  <div class="section-title">
+    🔵 NOS RÉSEAUX 🔵
+  </div>
+
+  <div class="networks">
+
+    <a class="network-btn" href="LIEN_1" target="_blank">
+      NOM DU RÉSEAU 1
+    </a>
+
+    <a class="network-btn" href="LIEN_2" target="_blank">
+      NOM DU RÉSEAU 2
+    </a>
+
+    <a class="network-btn" href="LIEN_3" target="_blank">
+      NOM DU RÉSEAU 3
+    </a>
+
+    <a class="network-btn" href="LIEN_4" target="_blank">
+      NOM DU RÉSEAU 4
+    </a>
 
   </div>
 
@@ -648,13 +678,6 @@ function toggleVideos() {
 
 }
 
-/* =================================
-   RÉSEAUX
-================================= */
-
-function toggleNetworks() {
-  document.getElementById('networks').classList.toggle('hidden');
-}
 
 /* =================================
    PANIER
@@ -673,11 +696,9 @@ const euro = n => n.toLocaleString('fr-FR', {
 ================================= */
 
 function show(id) {
-
-  ['home','catalog','cart'].forEach(x => {
+  ['home','catalog','cart','networkPage'].forEach(x => {
     document.getElementById(x).classList.toggle('hidden',x !== id);
   });
-
 }
 
 function goHome() {
