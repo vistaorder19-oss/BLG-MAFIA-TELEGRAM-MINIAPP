@@ -14,28 +14,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
 
 <style>
-
-/* =========================================
-   VARIABLES GLOBALES
-========================================= */
-
 :root {
   color-scheme: dark;
+  --orange: #ff7900;
+  --yellow: #ffd52a;
+  --blue: #087bd5;
   --red: #e01924;
-  --dbz-orange: #ff7900;
-  --dbz-yellow: #ffd52a;
-  --dbz-blue: #087bd5;
 }
 
 * {
   box-sizing: border-box;
-  font-family: 'Permanent Marker', cursive !important;
+  font-family: 'Permanent Marker', cursive;
 }
 
 html, body {
   margin: 0;
   min-height: 100%;
-  background: transparent !important;
+  background: #080d18;
 }
 
 body {
@@ -44,23 +39,24 @@ body {
   isolation: isolate;
 }
 
-/* =========================================
-   VIDÉO D'ARRIÈRE-PLAN
-========================================= */
-
 #bg-video {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
 }
 
-/* =========================================
-   STRUCTURE PRINCIPALE
-========================================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.25);
+  z-index: -1;
+  pointer-events: none;
+}
 
 main {
   position: relative;
@@ -68,250 +64,230 @@ main {
   max-width: 620px;
   min-height: 100vh;
   margin: auto;
-  padding: 12px 18px 100px;
-  background: transparent !important;
-}
-/* Espace en haut pour laisser apparaître le logo */
-#home {
-  padding-top: 130px;
-}
-header {
-  text-align: center;
-  padding: 20px 14px;
-  background: transparent !important;
+  padding: 18px 18px 110px;
 }
 
-header img {
-  width: min(190px,55vw);
-  height: auto;
+#home {
+  padding-top: 105px;
+}
+
+header {
+  text-align: center;
+  padding: 10px;
 }
 
 h1 {
-  font-size: 32px;
-  font-weight: 400;
-  letter-spacing: 3px;
+  font-size: 30px;
+  color: var(--yellow);
   text-align: center;
-  color: var(--dbz-yellow);
-  text-transform: uppercase;
-  margin: 12px 0 6px;
-  text-shadow:
-    0 0 8px #ff7900,
-    0 0 22px #ff7900;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px var(--orange),
+               0 0 25px var(--orange);
 }
 
-.sub,
 .section-title {
-  color: var(--dbz-yellow);
+  color: var(--yellow);
+  text-align: center;
+  font-size: 19px;
   letter-spacing: 2px;
-  font-size: 15px;
+  margin: 20px 0;
+  text-shadow: 0 0 10px var(--orange);
 }
 
-.section-title {
-  margin: 18px 0;
-  text-shadow: 0 0 10px rgba(255,213,42,.4);
-}
-
-/* =========================================
-   CATÉGORIES
-========================================= */
+/* =================================
+   NOUVEAUX BOUTONS D'ACCUEIL
+================================= */
 
 .categories {
-    display: grid;
-    gap: 15px;
+  display: grid;
+  gap: 20px;
+  padding: 5px 0;
 }
 
-.categorie {
-    width: 100%;
-    min-height: 145px;
+.category-btn {
+  width: 100%;
+  min-height: 145px;
+  padding: 20px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    padding: 20px;
+  border: 4px solid var(--orange);
+  border-radius: 50%;
 
-    /* FORME OVALE */
-    border: 3px solid #ff7900;
-    border-radius: 50%;
+  background:
+    linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),
+    url("./banniére.jpeg");
 
-    /* IMAGE DANS LE BOUTON */
-    background-image:
-        linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)),
-        url("./banniére.jpeg");
+  background-size: cover;
+  background-position: center;
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  color: var(--orange);
+  font-size: clamp(20px, 5vw, 27px);
+  text-align: center;
+  text-transform: uppercase;
 
- color: #ff7900;
-font-family: 'Permanent Marker', cursive;
-font-size: 23px;
-font-weight: 900;
-text-align: center;
-text-transform: uppercase;
+  -webkit-text-stroke: 1px black;
 
-/* Contour sombre autour des lettres */
--webkit-text-stroke: 1px #000000;
+  text-shadow:
+    2px 2px 0 black,
+    -2px -2px 0 black,
+    2px -2px 0 black,
+    -2px 2px 0 black,
+    0 0 12px black;
 
-/* Ombre renforcée pour la lisibilité */
-text-shadow:
-    2px 2px 0 #000000,
-    -2px -2px 0 #000000,
-    2px -2px 0 #000000,
-    -2px 2px 0 #000000,
-    0 0 8px #000000;
-    
-    cursor: pointer;
-    overflow: hidden;
-
-    position: relative;
-    transition: transform .15s, box-shadow .15s;
+  cursor: pointer;
+  transition: .2s;
+  box-shadow: 0 0 15px rgba(255,121,0,.35);
 }
 
-.categorie.bleue {
-    border-color: #168de8;
+.category-btn:active {
+  transform: scale(.96);
+  filter: brightness(1.5);
+  box-shadow: 0 0 25px var(--orange);
 }
 
-.categorie:active {
-    transform: scale(.98);
-}
-/* EFFET ELECTRIQUE DBZ */
-
-.categorie {
-    position: relative;
-    overflow: hidden;
-    transition: transform .15s, box-shadow .15s;
+.category-btn.blue {
+  border-color: var(--blue);
 }
 
-.categorie:active {
-    transform: scale(.96);
-    box-shadow:
-        0 0 10px #00aaff,
-        0 0 25px #0088ff,
-        0 0 45px #ff7900;
-
-    animation: energie .25s infinite alternate;
+.category-btn.blue:active {
+  box-shadow: 0 0 25px var(--blue);
 }
 
-@keyframes energie {
-    from {
-        filter: brightness(1);
-    }
-    to {
-        filter: brightness(1.8);
-    }
+/* =================================
+   RÉSEAUX
+================================= */
+
+.networks {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
 }
-/* =========================================
+
+.network-btn,
+.product-video {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  padding: 17px;
+
+  border: 2px solid var(--blue);
+  border-radius: 16px;
+
+  background: rgba(10,30,55,.92);
+  color: white;
+  text-decoration: none;
+  text-align: center;
+
+  box-shadow: 0 0 15px rgba(8,123,213,.3);
+}
+
+.network-btn span,
+.product-video span {
+  color: #70cfff;
+  font-size: 13px;
+}
+
+/* =================================
    CATALOGUE
-========================================= */
+================================= */
 
 .back {
   background: none;
   border: 0;
-  color: var(--dbz-orange);
+  color: var(--orange);
   padding: 12px 0;
-  font-weight: bold;
+  font-size: 16px;
   cursor: pointer;
 }
 
 #products {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 12px;
   margin-top: 15px;
 }
 
-/* =========================================
-   CARTES PRODUITS
-========================================= */
-
 .product,
-.cart-row {
+.cart-row,
+.video-card {
   min-width: 0;
 
   background: linear-gradient(
     145deg,
-    rgba(20,39,71,.90),
-    rgba(16,21,34,.90) 65%,
-    rgba(38,23,13,.90)
+    rgba(20,39,71,.94),
+    rgba(16,21,34,.94) 65%,
+    rgba(38,23,13,.94)
   );
 
   border: 1.5px solid rgba(255,121,0,.8);
   border-radius: 17px;
 
   padding: 14px 10px;
-  margin: 10px 0;
+  margin: 8px 0;
 
-  box-shadow:
-    0 0 12px rgba(255,121,0,.16),
-    inset 0 0 15px rgba(8,123,213,.1);
+  box-shadow: 0 0 12px rgba(255,121,0,.2);
 
-  animation: superSaiyanAura 4s ease-in-out infinite;
+  animation: aura 4s ease-in-out infinite;
 }
 
 .product {
   min-height: 145px;
-
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: stretch;
   gap: 14px;
-}
-
-.product > div:first-child {
   text-align: center;
-  font-size: 16px;
 }
 
 .price {
-  color: var(--dbz-yellow);
-  font-weight: bold;
+  color: var(--yellow);
   margin-top: 6px;
 }
 
-/* =========================================
+/* =================================
    QUANTITÉS
-========================================= */
+================================= */
 
 .qty {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 10px;
 }
 
 .qty button,
 .remove {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
 
   border: 1px solid #36a9ff;
   border-radius: 10px;
 
-  background: linear-gradient(
-    135deg,
-    #087bd5,
-    #064b91
-  );
-
+  background: linear-gradient(135deg,#087bd5,#064b91);
   color: white;
   font-size: 20px;
   cursor: pointer;
 }
 
-/* =========================================
-   BOUTONS
-========================================= */
+/* =================================
+   BOUTONS PRINCIPAUX
+================================= */
 
 .primary {
   padding: 14px;
-  border-radius: 7px;
+  border-radius: 10px;
   background: var(--red);
   border: 0;
   color: white;
   width: 100%;
-  font-weight: bold;
+  font-size: 15px;
   margin-top: 12px;
   cursor: pointer;
 }
@@ -319,110 +295,60 @@ text-shadow:
 .total {
   text-align: right;
   font-size: 22px;
-  font-weight: bold;
   margin: 20px 2px;
-  color: var(--dbz-yellow);
+  color: var(--yellow);
 }
 
-.empty,
-.notice {
+.empty {
   color: #ccc;
   text-align: center;
+  padding: 20px;
 }
 
-.notice {
-  position: relative;
-  z-index: 1;
-  font-size: 11px;
-  line-height: 1.5;
-  margin: 28px 5px;
-}
-.banniere {
-    width: 100%;
-    border: 3px solid #ff7900;
-    border-radius: 22px;
-    box-shadow: 0 0 18px #ff6500;
-}
-
-/* =========================================
-   VIDÉOS PRODUITS
-========================================= */
-
-.video-section,
-.video-card {
-  background: rgba(20,39,71,.90);
-  border: 1.5px solid var(--dbz-orange);
-  border-radius: 17px;
-  box-shadow: 0 0 14px rgba(255,121,0,.2);
-}
+/* =================================
+   VIDÉOS
+================================= */
 
 .video-card {
   padding: 10px;
-  margin: 12px 0;
-  animation: superSaiyanAura 4s ease-in-out infinite;
+  margin: 15px 0;
 }
 
 .video-card video {
   display: block;
   width: 100%;
   max-height: 520px;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16/9;
   object-fit: contain;
   background: black;
-  border: 1px solid var(--dbz-blue);
   border-radius: 12px;
 }
 
 .video-name {
-  font-weight: bold;
-  letter-spacing: 1px;
-  margin: 10px 2px 3px;
+  margin: 12px 2px 4px;
 }
 
 .video-empty {
+  text-align: center;
+  padding: 20px;
   color: #ccc;
-  font-size: 13px;
+}
+
+/* =================================
+   MENTIONS
+================================= */
+
+.notice {
+  font-size: 11px;
   line-height: 1.5;
   text-align: center;
-  padding: 14px 8px;
+  color: #ccc;
+  margin: 28px 5px;
 }
 
-/* =========================================
-   CONTACT
-========================================= */
-
-.contact-btn,
-.product-video {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  width: 100%;
-  padding: 17px;
-  margin: 18px 0;
-
-  border: 1.5px solid var(--dbz-blue);
-  border-radius: 16px;
-
-  background: rgba(16,43,74,.92);
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-align: center;
-
-  box-shadow: 0 0 14px rgba(8,123,213,.25);
-}
-
-.contact-btn span,
-.product-video span {
-  color: #70cfff;
-  font-size: 14px;
-}
-
-/* =========================================
-   NAVIGATION
-========================================= */
+/* =================================
+   NAVIGATION BASSE
+================================= */
 
 nav {
   position: fixed;
@@ -433,14 +359,13 @@ nav {
 
   display: flex;
   justify-content: center;
-  gap: 12px;
-  padding: 10px 8px;
+  gap: 20px;
+  padding: 10px;
 
   background: rgba(5,12,25,.97);
-  border-top: 2px solid var(--dbz-orange);
+  border-top: 2px solid var(--orange);
 
-  box-shadow:
-    0 -5px 22px rgba(255,121,0,.2);
+  box-shadow: 0 -5px 22px rgba(255,121,0,.2);
 }
 
 .navbtn {
@@ -453,46 +378,24 @@ nav {
 }
 
 .navbtn b {
-  color: var(--dbz-yellow);
+  color: var(--yellow);
 }
 
 .hidden {
   display: none !important;
 }
 
-/* =========================================
-   ANIMATIONS
-========================================= */
-
-@keyframes superSaiyanAura {
-  0%, 100% {
+@keyframes aura {
+  0%,100% {
     box-shadow: 0 0 8px rgba(255,121,0,.15);
   }
-
   50% {
-    box-shadow:
-      0 0 17px rgba(255,213,42,.3),
-      0 0 24px rgba(8,123,213,.16);
+    box-shadow: 0 0 18px rgba(255,213,42,.3),
+                0 0 25px rgba(8,123,213,.2);
   }
 }
 
-@keyframes dragonBallFloat {
-  0%, 100% {
-    translate: 0 0;
-    filter: brightness(1);
-  }
-
-  50% {
-    translate: 0 -5px;
-    filter: brightness(1.35);
-  }
-}
-
-/* =========================================
-   PETITS ÉCRANS
-========================================= */
-
-@media (max-width: 360px) {
+@media(max-width:360px) {
   #products {
     gap: 8px;
   }
@@ -504,79 +407,93 @@ nav {
   .qty {
     gap: 5px;
   }
-}
 
+  .category-btn {
+    min-height: 125px;
+  }
+}
 </style>
 </head>
 
 <body>
-</script>
 
 <!-- VIDÉO DE FOND -->
 
-<video id="bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+<video id="bg-video" autoplay muted loop playsinline preload="auto">
   <source src="videos/blg-logo.MP4" type="video/mp4">
 </video>
 
 <main>
 
-<!-- =========================================
-     ACCUEIL
-========================================= -->
+<!-- ACCUEIL -->
 
 <section id="home">
 
+  <header>
+    <h1>DBZ SOCIAL CLUB 19</h1>
+  </header>
+
   <div class="section-title">
-    CHOISIS TA CONS'
+    CHOISIS TA CATÉGORIE
   </div>
 
-  <button type="button" class="category"
-  onclick="showCategory('🧽 TOP MOUSSE 🧽')">
-    🧽 TOP MOUSSE 🧽 <span>›</span>
-  </button>
+  <div class="categories">
 
-  <button type="button" class="category"
-  onclick="showCategory('🦂 Filtré 90u 🦂')">
-    🦂 Filtré 90u 🦂 <span>›</span>
-  </button>
+    <button class="category-btn blue"
+    onclick="toggleNetworks()">
+      🔵 NOS RÉSEAUX 🔵
+    </button>
 
-  <button type="button" class="category"
-  onclick="showCategory('🍀 La Beuh 🍀')">
-    🍀 La Beuh 🍀 <span>›</span>
-  </button>
+    <button class="category-btn"
+    onclick="showCategory('🫒 TOP MOUSSEUX 🫒')">
+      🫒 TOP MOUSSEUX 🫒
+    </button>
 
-  <button type="button" class="category"
-  onclick="toggleVideos()">
-    📹 VIDÉOS PRODUITS HD 📹 <span>›</span>
-  </button>
+    <button class="category-btn"
+    onclick="showCategory('🦂 DRYSHIFT / FILTRÉ 🦂')">
+      🦂 DRYSHIFT / FILTRÉ 🦂
+    </button>
 
-  <div id="videoGallery" style="display:none"></div>
+    <button class="category-btn"
+    onclick="showCategory('🌱 CALIWEED 🌱')">
+      🌱 CALIWEED 🌱
+    </button>
 
-  <a class="contact-btn"
-  href="https://t.me/blgindustry1"
-  target="_blank"
-  rel="noopener">
+  </div>
 
-    ✈️ CONTACT TELEGRAM ✈️
-    <span>@blgindustry1</span>
+  <!-- RÉSEAUX -->
 
-  </a>
+  <div id="networks" class="networks hidden">
 
-  <a class="product-video"
-  href="https://t.me/+AvKneA-itAQyZDE0"
-  target="_blank"
-  rel="noopener">
+    <a class="network-btn"
+    href="https://t.me/blgindustry1"
+    target="_blank"
+    rel="noopener">
+      ✈️ CONTACT TELEGRAM ✈️
+      <span>@blgindustry1</span>
+    </a>
 
-    🥷📹 CANAL VIDÉO 📹🥷
-    <span>CANAL TELEGRAM</span>
+    <a class="network-btn"
+    href="https://t.me/+AvKneA-itAQyZDE0"
+    target="_blank"
+    rel="noopener">
+      🥷 CANAL VIDÉO 🥷
+      <span>CANAL TELEGRAM</span>
+    </a>
 
-  </a>
+    <button class="product-video"
+    onclick="toggleVideos()">
+      📹 VIDÉOS PRODUITS HD 📹
+      <span>Voir les vidéos</span>
+    </button>
+
+    <div id="videoGallery" class="hidden"></div>
+
+  </div>
 
 </section>
 
-<!-- =========================================
-     CATALOGUE
-========================================= -->
+<!-- CATALOGUE -->
 
 <section id="catalog" class="hidden">
 
@@ -590,9 +507,7 @@ nav {
 
 </section>
 
-<!-- =========================================
-     PANIER
-========================================= -->
+<!-- PANIER -->
 
 <section id="cart" class="hidden">
 
@@ -611,15 +526,13 @@ nav {
 </section>
 
 <p class="notice">
-  Produits vérifiés.
+  Informations et conformité des produits à vérifier.
   Vente réservée aux adultes.
 </p>
 
 </main>
 
-<!-- =========================================
-     NAVIGATION BASSE
-========================================= -->
+<!-- NAVIGATION -->
 
 <nav>
 
@@ -636,13 +549,13 @@ nav {
 
 <script>
 
-/* =========================================
+/* =================================
    CATALOGUE
-========================================= */
+================================= */
 
 const data = {
 
-  '🧽 TOP MOUSSE 🧽': [
+  '🫒 TOP MOUSSEUX 🫒': [
     {w:'3,3g',p:20},
     {w:'10 g',p:60},
     {w:'25 g',p:140},
@@ -650,7 +563,7 @@ const data = {
     {w:'100g',p:380}
   ],
 
-  '🦂 Filtré 90u 🦂': [
+  '🦂 DRYSHIFT / FILTRÉ 🦂': [
     {w:'2g',p:20},
     {w:'6g',p:50},
     {w:'10g',p:90},
@@ -659,7 +572,7 @@ const data = {
     {w:'100g',p:500}
   ],
 
-  '🍀 La Beuh 🍀': [
+  '🌱 CALIWEED 🌱': [
     {w:'≈3g',p:20},
     {w:'6g',p:40},
     {w:'10g',p:70},
@@ -670,22 +583,22 @@ const data = {
 
 };
 
-/* =========================================
+/* =================================
    VIDÉOS
-========================================= */
+================================= */
 
 const productVideos = [
 
   {
-    title: '🦂Filtré 90u🦂',
-    subtitle: '🍬Gelato41 🏔️MMF',
-    src: 'videos/Gelato41.MP4'
+    title:'🦂 Filtré 90u 🦂',
+    subtitle:'🍬 Gelato41 🏔️ MMF',
+    src:'videos/Gelato41.MP4'
   },
 
   {
-    title: 'Restock en cours',
-    subtitle: 'Sold Out',
-    src: 'videos/Sold Out BLG.MP4'
+    title:'Restock en cours',
+    subtitle:'Sold Out',
+    src:'videos/Sold Out BLG.MP4'
   }
 
 ];
@@ -697,14 +610,11 @@ function renderVideos() {
   if (!box) return;
 
   if (!productVideos.length) {
-
     box.innerHTML = `
       <div class="video-empty">
-        Les vidéos arriveront ici.<br><br>
-        Tout arrivage sera affiché ici 🥷
+        Les vidéos arriveront ici.
       </div>
     `;
-
     return;
   }
 
@@ -713,20 +623,12 @@ function renderVideos() {
     <article class="video-card">
 
       <video controls playsinline preload="metadata">
-
         <source src="${v.src}" type="video/mp4">
-
         Ton navigateur ne peut pas lire cette vidéo.
-
       </video>
 
-      <div class="video-name">
-        ${v.title}
-      </div>
-
-      <div class="sub">
-        ${v.subtitle}
-      </div>
+      <div class="video-name">${v.title}</div>
+      <div>${v.subtitle}</div>
 
     </article>
 
@@ -738,42 +640,42 @@ function toggleVideos() {
 
   const gallery = document.getElementById('videoGallery');
 
-  if (!gallery) return;
+  gallery.classList.toggle('hidden');
 
-  const opening = gallery.style.display === 'none';
-
-  gallery.style.display = opening ? 'block' : 'none';
-
-  if (opening) renderVideos();
+  if (!gallery.classList.contains('hidden')) {
+    renderVideos();
+  }
 
 }
 
-/* =========================================
+/* =================================
+   RÉSEAUX
+================================= */
+
+function toggleNetworks() {
+  document.getElementById('networks').classList.toggle('hidden');
+}
+
+/* =================================
    PANIER
-========================================= */
+================================= */
 
 let cart = {};
 
 const euro = n => n.toLocaleString('fr-FR', {
-  style: 'currency',
-  currency: 'EUR',
-  maximumFractionDigits: 0
+  style:'currency',
+  currency:'EUR',
+  maximumFractionDigits:0
 });
 
-/* =========================================
+/* =================================
    NAVIGATION
-========================================= */
+================================= */
 
 function show(id) {
 
   ['home','catalog','cart'].forEach(x => {
-
-    const section = document.getElementById(x);
-
-    if (section) {
-      section.classList.toggle('hidden', x !== id);
-    }
-
+    document.getElementById(x).classList.toggle('hidden',x !== id);
   });
 
 }
@@ -782,21 +684,17 @@ function goHome() {
   show('home');
 }
 
-/* =========================================
+/* =================================
    CATÉGORIES
-========================================= */
+================================= */
 
 function showCategory(name) {
 
-  if (!data[name]) {
-    console.error('Catégorie introuvable :', name);
-    return;
-  }
+  if (!data[name]) return;
 
   show('catalog');
 
-  document.getElementById('catTitle').textContent =
-    name.toUpperCase();
+  document.getElementById('catTitle').textContent = name;
 
   document.getElementById('products').innerHTML =
 
@@ -805,28 +703,19 @@ function showCategory(name) {
     <div class="product">
 
       <div>
-
         <b>${x.w}</b>
-
-        <div class="price">
-          ${euro(x.p)} ${x.emoji || ''}
-        </div>
-
+        <div class="price">${euro(x.p)}</div>
       </div>
 
       <div class="qty">
 
-        <button onclick="change('${name}',${i},-1)">
-          −
-        </button>
+        <button onclick="change('${name}',${i},-1)">−</button>
 
         <span id="q-${i}">
           ${cart[name+'|'+i] || 0}
         </span>
 
-        <button onclick="change('${name}',${i},1)">
-          +
-        </button>
+        <button onclick="change('${name}',${i},1)">+</button>
 
       </div>
 
@@ -838,18 +727,15 @@ function showCategory(name) {
 
 }
 
-/* =========================================
-   MODIFICATION QUANTITÉS
-========================================= */
+/* =================================
+   QUANTITÉS
+================================= */
 
 function change(name,i,d) {
 
   const key = name+'|'+i;
 
-  cart[key] = Math.max(
-    0,
-    (cart[key] || 0) + d
-  );
+  cart[key] = Math.max(0,(cart[key] || 0)+d);
 
   if (!cart[key]) delete cart[key];
 
@@ -863,21 +749,20 @@ function change(name,i,d) {
 
 }
 
-/* =========================================
-   COMPTEUR PANIER
-========================================= */
+/* =================================
+   COMPTEUR
+================================= */
 
 function updateCount() {
 
   document.getElementById('cartCount').textContent =
-
-    Object.values(cart).reduce((a,b) => a+b, 0);
+    Object.values(cart).reduce((a,b) => a+b,0);
 
 }
 
-/* =========================================
-   AFFICHAGE PANIER
-========================================= */
+/* =================================
+   PANIER
+================================= */
 
 function showCart() {
 
@@ -903,47 +788,25 @@ function showCart() {
 
       <div class="cart-row">
 
-        <div class="product"
-        style="border:0;padding:0;margin:0">
+        <div>
+          <b>${name} · ${item.w}</b>
+          <div class="price">${euro(item.p)} / unité</div>
+        </div>
 
-          <div>
+        <div class="qty">
 
-            <b>${name} · ${item.w}</b>
+          <button onclick="cartChange('${key}',-1)">−</button>
 
-            <div class="price">
-              ${euro(item.p)} / unité
-            </div>
+          <span>${q}</span>
 
-          </div>
-
-          <div class="qty">
-
-            <button onclick="cartChange('${key}',-1)">
-              −
-            </button>
-
-            <span>${q}</span>
-
-            <button onclick="cartChange('${key}',1)">
-              +
-            </button>
-
-          </div>
+          <button onclick="cartChange('${key}',1)">+</button>
 
         </div>
 
-        <div style="
-        display:flex;
-        justify-content:space-between;
-        margin-top:14px">
-
+        <div style="display:flex;justify-content:space-between;margin-top:12px">
           <b>${euro(sum)}</b>
 
-          <button class="remove"
-          onclick="removeItem('${key}')">
-            ×
-          </button>
-
+          <button class="remove" onclick="removeItem('${key}')">×</button>
         </div>
 
       </div>
@@ -955,25 +818,23 @@ function showCart() {
   '<div class="empty">Ton panier est vide pour le moment.</div>';
 
   document.getElementById('total').textContent =
-    entries.length ? 'TOTAL : ' + euro(total) : '';
+    entries.length ? 'TOTAL : '+euro(total) : '';
 
   if (entries.length) {
 
     document.getElementById('cartItems').innerHTML += `
-
       <button class="primary" onclick="sendOrderTelegram()">
-        ✈️ Envoyer À DBZ Social Club19
+        ✈️ ENVOYER À DBZ SOCIAL CLUB 19
       </button>
-
     `;
 
   }
 
 }
 
-/* =========================================
+/* =================================
    ENVOI TELEGRAM
-========================================= */
+================================= */
 
 function sendOrderTelegram() {
 
@@ -1003,18 +864,18 @@ function sendOrderTelegram() {
 
   });
 
-  message += `💰 TOTAL : ${euro(total)}`;
+  message += `TOTAL : ${euro(total)}`;
 
-  const url = 'https://t.me/blgindustry1?text=' +
+  const url = 'https://t.me/blgindustry1?text='+
     encodeURIComponent(message);
 
-  window.open(url, '_blank');
+  window.open(url,'_blank');
 
 }
 
-/* =========================================
+/* =================================
    MODIFICATION PANIER
-========================================= */
+================================= */
 
 function cartChange(key,d) {
 
@@ -1028,9 +889,9 @@ function cartChange(key,d) {
 
 }
 
-/* =========================================
-   SUPPRESSION PRODUIT
-========================================= */
+/* =================================
+   SUPPRESSION
+================================= */
 
 function removeItem(key) {
 
