@@ -11,7 +11,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
 
 <style>
 
@@ -29,7 +29,7 @@
 
 * {
   box-sizing: border-box;
-  font-family: 'Black Ops One', cursive !important;
+  font-family: 'Permanent Marker', cursive !important;
 }
 
 html, body {
@@ -115,87 +115,92 @@ h1 {
    CATÉGORIES
 ========================================= */
 
-.category {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  width: 100%;
-  min-height: 82px;
-  padding: 22px 75px 22px 18px;
-  margin: 10px 0;
-
-  border: 1.5px solid var(--dbz-orange);
-  border-radius: 17px;
-
-  background: linear-gradient(
-    120deg,
-    rgba(16,41,75,.88),
-    rgba(16,21,34,.88),
-    rgba(64,32,11,.88)
-  );
-
-  color: white;
-  text-align: left;
-  font-size: 20px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  cursor: pointer;
-
-  box-shadow:
-    0 0 12px rgba(255,121,0,.2),
-    inset 0 0 15px rgba(8,123,213,.12);
-
-  transition: .25s ease;
+.categories {
+    display: grid;
+    gap: 15px;
 }
 
-.category:active {
-  transform: scale(.97);
-  box-shadow: 0 0 22px var(--dbz-yellow);
+.categorie {
+    width: 100%;
+    min-height: 145px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    /* FORME OVALE */
+    border: 3px solid #ff7900;
+    border-radius: 50%;
+
+    /* IMAGE DANS LE BOUTON */
+    background-image:
+        linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)),
+        url("./banniére.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+ color: #ff7900;
+font-family: 'Permanent Marker', cursive;
+font-size: 23px;
+font-weight: 900;
+text-align: center;
+text-transform: uppercase;
+
+/* Contour sombre autour des lettres */
+-webkit-text-stroke: 1px #000000;
+
+/* Ombre renforcée pour la lisibilité */
+text-shadow:
+    2px 2px 0 #000000,
+    -2px -2px 0 #000000,
+    2px -2px 0 #000000,
+    -2px 2px 0 #000000,
+    0 0 8px #000000;
+    
+    cursor: pointer;
+    overflow: hidden;
+
+    position: relative;
+    transition: transform .15s, box-shadow .15s;
 }
 
-.category span {
-  float: right;
-  color: var(--dbz-yellow);
-  font-size: 24px;
+.categorie.bleue {
+    border-color: #168de8;
 }
 
-/* Boules de cristal */
+.categorie:active {
+    transform: scale(.98);
+}
+/* EFFET ELECTRIQUE DBZ */
 
-.category::before {
-  content: "★";
-  position: absolute;
-  right: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #d92712;
-  font-size: 17px;
-
-  background: radial-gradient(
-    circle at 30% 25%,
-    #fff5ae,
-    #ffbd36 25%,
-    #ff7900 65%,
-    #b52c00
-  );
-
-  border: 2px solid #ffe078;
-
-  box-shadow:
-    0 0 10px #ff9d00,
-    0 0 22px #ff7900;
-
-  animation: dragonBallFloat 2.5s ease-in-out infinite;
+.categorie {
+    position: relative;
+    overflow: hidden;
+    transition: transform .15s, box-shadow .15s;
 }
 
+.categorie:active {
+    transform: scale(.96);
+    box-shadow:
+        0 0 10px #00aaff,
+        0 0 25px #0088ff,
+        0 0 45px #ff7900;
+
+    animation: energie .25s infinite alternate;
+}
+
+@keyframes energie {
+    from {
+        filter: brightness(1);
+    }
+    to {
+        filter: brightness(1.8);
+    }
+}
 /* =========================================
    CATALOGUE
 ========================================= */
