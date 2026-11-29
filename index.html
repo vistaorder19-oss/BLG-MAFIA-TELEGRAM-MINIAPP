@@ -482,17 +482,20 @@ h1 {
 
 .category-btn {
     width: 100%;
-    min-height: 125px;
+    min-height: 135px;
     padding: 20px;
 
-    border: 2px solid var(--orange);
-    border-radius: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 3px solid var(--orange);
+    border-radius: 28px;
 
     background:
         linear-gradient(
-            145deg,
-            rgba(8,12,22,.86),
-            rgba(30,18,8,.78)
+            rgba(0,0,0,.22),
+            rgba(0,0,0,.22)
         ),
         url("./banniére.jpeg");
 
@@ -501,9 +504,16 @@ h1 {
 
     color: var(--yellow);
     font-size: clamp(18px, 5vw, 25px);
+    text-align: center;
+
+    -webkit-text-stroke: 1px black;
+    text-shadow:
+        2px 2px 0 black,
+        -2px -2px 0 black,
+        0 0 10px black;
 
     box-shadow:
-        0 8px 25px rgba(0,0,0,.35),
+        0 8px 25px rgba(0,0,0,.25),
         0 0 12px rgba(255,121,0,.18);
 
     transition: .2s;
