@@ -1151,43 +1151,62 @@ function goHome() {
    CATÉGORIES
 ================================= */
 
-function showCategory(name) {
+// Vidéos associées aux catégories
+const categoryVideos = {
+  '🫒 TOP MOUSSEUX 🫒': {
+    title: 'Vidéo TOP MOUSSEUX',
+    src: 'videos/top-mousseux.mp4'
+  },
 
+  '🦂 DRYSHIFT / FILTRÉ 🦂': {
+    title: 'Vidéo DRYSHIFT / FILTRÉ',
+    src: 'videos/dryshift.mp4'
+  },
+
+  '🌱 CALIWEED 🌱': {
+    title: 'Vidéo CALIWEED',
+    src: 'videos/caliweed.mp4'
+  }
+};
+
+
+// Affichage de la catégorie
+function showCategory(name) {
   if (!data[name]) return;
 
   show('catalog');
 
   document.getElementById('catTitle').textContent = name;
 
-  document.getElementById('products').innerHTML =
+  const video = categoryVideos[name];
 
-  data[name].map((x,i) => `
-
-    <div class="product">
-
-      <div>
-        <b>${x.w}</b>
-        <div class="price">${euro(x.p)}</div>
-      </div>
-
-      <div class="qty">
-
-        <button onclick="change('${name}',${i},-1)">−</button>
-
-        <span id="q-${i}">
-          ${cart[name+'|'+i] || 0}
-        </span>
-
-        <button onclick="change('${name}',${i},1)">+</button>
-
-      </div>
-
+  const videoHTML = video ? `
+    <div class="category-video">
+      <video controls playsinline preload="metadata">
+        <source src="${video.src}" type="video/mp4">
+        Ton navigateur ne peut pas lire cette vidéo.
+      </video>
     </div>
+  ` : '';
 
-  `).join('') +
+  document.getElementById('products').innerHTML = `
+    ${videoHTML}
 
-  '<button class="primary" onclick="showCart()">VOIR MON PANIER</button>';
+    ${data[name].map((x, i) => `
+      <div class="product">
+        <div>
+          <b>${x.w}</b>
+          <div class="price">${euro(x.p)}</div>
+        </div>
 
+        <div class="qty">
+          <button onclick="change('${name}',${i},-1)">−</button>
+          <span id="q-${i}">${cart[name+'|'+i] || 0}</span>
+          <button onclick="change('${name}',${i},1)">+</button>
+        </div>
+      </div>
+    `).join('')}
+  `;
 }
 
 /* =================================
