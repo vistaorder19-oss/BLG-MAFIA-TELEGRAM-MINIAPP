@@ -995,6 +995,32 @@ nav {
 </nav>
 
 <script>
+<script>
+
+/* IDENTITÉ TELEGRAM */
+
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+    tg.ready();
+    tg.expand();
+}
+
+const telegramUser = tg?.initDataUnsafe?.user;
+
+const nameElement = document.getElementById("telegram-name");
+
+if (telegramUser && nameElement) {
+
+    const fullName = [
+        telegramUser.first_name,
+        telegramUser.last_name
+    ].filter(Boolean).join(" ");
+
+    nameElement.textContent =
+        fullName || telegramUser.username || "VISITEUR";
+
+}
 
 /* =================================
    CATALOGUE
