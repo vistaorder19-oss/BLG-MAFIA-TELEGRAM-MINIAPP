@@ -1536,23 +1536,10 @@ function sendOrderTelegram() {
 const music = document.getElementById('background-music');
 const musicButton = document.getElementById('music-toggle');
 
-music.volume = 0,10;
+music.volume = 0.05;
 
 // État initial
 let musicPlaying = false;
-
-// Lecture automatique (si autorisée)
-window.addEventListener('load', async () => {
-    try {
-        await music.play();
-        musicPlaying = true;
-        updateMusicButton();
-    } catch (error) {
-        musicPlaying = false;
-        updateMusicButton();
-        console.log("Lecture automatique bloquée.");
-    }
-});
 
 // Mise à jour du bouton
 function updateMusicButton() {
@@ -1561,28 +1548,39 @@ function updateMusicButton() {
         : '🔇 MUSIQUE OFF';
 }
 
-// Activation / désactivation
-async function toggleMusic() {
-
+// Activer / désactiver la musique
+function toggleMusic() {
     if (musicPlaying) {
-
         music.pause();
         musicPlaying = false;
-
     } else {
-
-        try {
-            await music.play();
-            musicPlaying = true;
-        } catch (error) {
-            console.log("Impossible de lancer la musique :", error);
-        }
-
+        music.volume = 0.05;
+        music.play()
+            .then(() => {
+                musicPlaying = true;
+                updateMusicButton();
+            })
+            .catch(error => {
+                console.log("Impossible de lancer la musique.", error);
+            });
     }
 
     updateMusicButton();
 }
 
+// Lecture automatique
+window.addEventListener('load', async () => {
+    try {
+        music.volume = 0.05;
+        await music.play();
+        musicPlaying = true;
+    } catch (error) {
+        musicPlaying = false;
+        console.log("Lecture automatique bloquée.");
+    }
+
+    updateMusicButton();
+});
 // Synchronisation si la musique est arrêtée autrement
 music.addEventListener('pause', () => {
     musicPlaying = false;
