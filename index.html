@@ -1534,16 +1534,64 @@ function sendOrderTelegram() {
 ================================= */
 
 const music = document.getElementById('background-music');
+const musicButton = document.getElementById('music-toggle');
 
 music.volume = 0.20;
 
+// État initial
+let musicPlaying = false;
+
+// Lecture automatique (si autorisée)
 window.addEventListener('load', async () => {
     try {
         await music.play();
-        console.log("Musique lancée !");
+        musicPlaying = true;
+        updateMusicButton();
     } catch (error) {
-        console.log("Lecture automatique bloquée par le navigateur.");
+        musicPlaying = false;
+        updateMusicButton();
+        console.log("Lecture automatique bloquée.");
     }
+});
+
+// Mise à jour du bouton
+function updateMusicButton() {
+    musicButton.textContent = musicPlaying
+        ? '🔊 MUSIQUE ON'
+        : '🔇 MUSIQUE OFF';
+}
+
+// Activation / désactivation
+async function toggleMusic() {
+
+    if (musicPlaying) {
+
+        music.pause();
+        musicPlaying = false;
+
+    } else {
+
+        try {
+            await music.play();
+            musicPlaying = true;
+        } catch (error) {
+            console.log("Impossible de lancer la musique :", error);
+        }
+
+    }
+
+    updateMusicButton();
+}
+
+// Synchronisation si la musique est arrêtée autrement
+music.addEventListener('pause', () => {
+    musicPlaying = false;
+    updateMusicButton();
+});
+
+music.addEventListener('play', () => {
+    musicPlaying = true;
+    updateMusicButton();
 });
 
 </script>
