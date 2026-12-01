@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,400 +12,150 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  color-scheme: dark;
-  --orange: #ff7900;
-  --yellow: #ffd52a;
-  --blue: #087bd5;
-  --red: #e01924;
-}
 
-* {
-  box-sizing: border-box;
-  font-family: 'Permanent Marker', cursive;
-}
-
-html, body {
-  margin: 0;
-  min-height: 100%;
-  background: #080d18;
-}
-
-body {
-  color: white;
-  position: relative;
-  isolation: isolate;
-}
-
-#bg-video {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-  pointer-events: none;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.25);
-  z-index: -1;
-  pointer-events: none;
-}
-
-main {
-  position: relative;
-  z-index: 1;
-  max-width: 620px;
-  min-height: 100vh;
-  margin: auto;
-  padding: 18px 18px 110px;
-}
-
-#home {
-  padding-top: 105px;
-}
-
-header {
-    text-align: center;
-    padding: 10px;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-}
-
-h1 {
-  font-size: 30px;
-  color: var(--yellow);
-  text-align: center;
-  letter-spacing: 3px;
-  text-shadow: 0 0 10px var(--orange),
-               0 0 25px var(--orange);
-}
-.welcome-text {
-    color: var(--yellow);
-    font-size: clamp(24px, 6vw, 34px);
-
-    text-shadow:
-        0 0 10px var(--orange),
-        0 0 22px var(--orange);
-}
-.section-title {
-  color: var(--yellow);
-  text-align: center;
-  font-size: 19px;
-  letter-spacing: 2px;
-  margin: 20px 0;
-  text-shadow: 0 0 10px var(--orange);
-}
-
-
-/* BOUTONS STYLE MINI-APP BLG */
-
-.categories {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-}
-
-.category-btn {
-    width: 100%;
-    min-height: 135px;
-    padding: 20px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 3px solid var(--orange);
-    border-radius: 28px;
-
-    background:
-        linear-gradient(
-            rgba(0,0,0,.30),
-            rgba(0,0,0,.30)
-        ),
-        url("./banniére.jpeg");
-
-    background-size: cover;
-    background-position: center;
-
-    color: var(--yellow);
-    font-size: clamp(18px, 5vw, 24px);
-    text-align: center;
-
-    box-shadow: 0 0 15px rgba(255,121,0,.2);
-    transition: .2s;
-}
-
-.category-btn:active {
-    transform: scale(.96);
-    filter: brightness(1.4);
-}
-
-.category-btn.blue {
-    border-color: var(--blue);
-    color: white;
-}
-
-.network-btn {
-    width: 100%;
-    min-height: 80px;
-    border-radius: 22px;
-}
-
-/* =================================
-   CATALOGUE
-================================= */
-
-.back {
-  background: none;
-  border: 0;
-  color: var(--orange);
-  padding: 12px 0;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-#products {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 12px;
-  margin-top: 15px;
-}
-
-.product,
-.cart-row,
-.video-card {
-  min-width: 0;
-
-  background: linear-gradient(
-    145deg,
-    rgba(20,39,71,.94),
-    rgba(16,21,34,.94) 65%,
-    rgba(38,23,13,.94)
-  );
-
-  border: 1.5px solid rgba(255,121,0,.8);
-  border-radius: 17px;
-
-  padding: 14px 10px;
-  margin: 8px 0;
-
-  box-shadow: 0 0 12px rgba(255,121,0,.2);
-
-  animation: aura 4s ease-in-out infinite;
-}
-
-.product {
-  min-height: 145px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: stretch;
-  gap: 14px;
-  text-align: center;
-}
-
-.price {
-  color: var(--yellow);
-  margin-top: 6px;
-}
-
-/* =================================
-   QUANTITÉS
-================================= */
-
-.qty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.qty button,
-.remove {
-  width: 36px;
-  height: 36px;
-
-  border: 1px solid #36a9ff;
-  border-radius: 10px;
-
-  background: linear-gradient(135deg,#087bd5,#064b91);
-  color: white;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-/* =================================
-   BOUTONS PRINCIPAUX
-================================= */
-
-.primary {
-  padding: 14px;
-  border-radius: 10px;
-  background: var(--red);
-  border: 0;
-  color: white;
-  width: 100%;
-  font-size: 15px;
-  margin-top: 12px;
-  cursor: pointer;
-}
-
-.total {
-  text-align: right;
-  font-size: 22px;
-  margin: 20px 2px;
-  color: var(--yellow);
-}
-
-.empty {
-  color: #ccc;
-  text-align: center;
-  padding: 20px;
-}
-
-/* =================================
-   VIDÉOS
-================================= */
-
-.video-card {
-  padding: 10px;
-  margin: 15px 0;
-}
-
-.video-card video {
-  display: block;
-  width: 100%;
-  max-height: 520px;
-  aspect-ratio: 16/9;
-  object-fit: contain;
-  background: black;
-  border-radius: 12px;
-}
-
-.video-name {
-  margin: 12px 2px 4px;
-}
-
-.video-empty {
-  text-align: center;
-  padding: 20px;
-  color: #ccc;
-}
-
-/* =================================
-   MENTIONS
-================================= */
-
-.notice {
-  font-size: 11px;
-  line-height: 1.5;
-  text-align: center;
-  color: #ccc;
-  margin: 28px 5px;
-}
-
-/* =================================
-   NAVIGATION BASSE
-================================= */
-
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 5;
-
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  padding: 10px;
-
-  background: rgba(5,12,25,.97);
-  border-top: 2px solid var(--orange);
-
-  box-shadow: 0 -5px 22px rgba(255,121,0,.2);
-}
-
-.navbtn {
-  background: none;
-  border: 0;
-  border-radius: 12px;
-  color: white;
-  padding: 10px 14px;
-  cursor: pointer;
-}
-
-.navbtn b {
-  color: var(--yellow);
-}
-
-.hidden {
-  display: none !important;
-}
-
-@keyframes aura {
-  0%,100% {
-    box-shadow: 0 0 8px rgba(255,121,0,.15);
-  }
-  50% {
-    box-shadow: 0 0 18px rgba(255,213,42,.3),
-                0 0 25px rgba(8,123,213,.2);
-  }
-}
-
-@media(max-width:360px) {
-  #products {
-    gap: 8px;
-  }
-
-  .product {
-    padding: 10px 7px;
-  }
-
-  .qty {
-    gap: 5px;
-  }
-
-  .category-btn {
-    min-height: 125px;
-  }
-}
 /* ==========================================
    DBZ SOCIAL CLUB 19
-   REFONTE VISUELLE GLASS / NEON
-   ========================================== */
-
-/* COULEURS ET FOND */
+   DESIGN GLASS / NEON
+========================================== */
 
 :root {
+    color-scheme: dark;
+
     --orange: #ff7900;
     --yellow: #ffd52a;
     --blue: #087bd5;
     --red: #e01924;
 
-    --glass: rgba(8, 10, 15, .86);
+    --glass: rgba(8, 10, 15, .78);
+    --glass-light: rgba(255,255,255,.07);
+    --border: rgba(255,121,0,.65);
 }
 
-/* VIDÉO DE FOND : ON GARDE TON IDENTIFIANT */
+/* RESET */
+
+* {
+    box-sizing: border-box;
+    font-family: 'Permanent Marker', cursive;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #080d18;
+    color: white;
+    position: relative;
+    isolation: isolate;
+}
+
+/* ==========================================
+   VIDÉO DE FOND
+========================================== */
 
 #bg-video {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
     z-index: -2;
+    pointer-events: none;
 }
 
 body::before {
-    background: rgba(0, 0, 0, .48);
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0,0,0,.48);
+
+    z-index: -1;
+    pointer-events: none;
 }
 
-/* CONTOUR NOIR DES LETTRES */
+/* ==========================================
+   STRUCTURE
+========================================== */
+
+main {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 760px;
+
+    min-height: 100vh;
+
+    margin: auto;
+    padding: 18px 14px 125px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================
+   TITRES
+========================================== */
+
+h1,
+h2,
+h3 {
+    color: var(--yellow);
+    text-align: center;
+
+    text-shadow:
+        0 0 10px var(--orange),
+        0 0 22px var(--orange),
+        2px 2px 0 black;
+}
+
+h1 {
+    font-size: clamp(24px, 6vw, 34px);
+    letter-spacing: 3px;
+}
+
+.section-title {
+    color: var(--yellow);
+
+    font-size: 19px;
+    letter-spacing: 3px;
+
+    text-align: center;
+
+    margin: 25px 5px 18px;
+
+    text-shadow:
+        0 0 10px var(--orange),
+        2px 2px 0 black;
+}
+
+.welcome-text {
+    color: var(--yellow);
+
+    font-size: clamp(24px, 6vw, 34px);
+
+    text-align: center;
+
+    text-shadow:
+        0 0 10px var(--orange),
+        0 0 22px var(--orange);
+}
+
+/* ==========================================
+   CONTOUR DES LETTRES
+========================================== */
 
 h1,
 h2,
@@ -420,64 +171,126 @@ a,
 .total,
 .navbtn,
 .video-name {
-    -webkit-text-stroke: .7px #000;
+    -webkit-text-stroke: .5px black;
     paint-order: stroke fill;
-
-    text-shadow:
-        1px 1px 0 #000,
-        -1px -1px 0 #000,
-        1px -1px 0 #000,
-        -1px 1px 0 #000;
 }
 
-/* CONTENEUR PRINCIPAL */
-
-main {
-    max-width: 760px;
-    padding: 18px 14px 125px;
-}
-
-/* ACCUEIL */
-
-#home {
-    padding-top: 25px;
-}
+/* ==========================================
+   HEADER
+========================================== */
 
 header {
     text-align: center;
+
     padding: 10px;
     margin-bottom: 22px;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
-h1 {
+.brand-signature {
     color: var(--yellow);
-    font-size: clamp(24px, 6vw, 34px);
+    font-size: 15px;
 
-    text-shadow:
-        0 0 10px var(--orange),
-        0 0 22px var(--orange);
+    text-shadow: 0 0 10px var(--orange);
 }
 
-/* TITRES DE SECTION */
+/* ==========================================
+   PRÉSENTATION
+========================================== */
 
-.section-title {
+#presentation {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    padding-top: 12px;
+}
+
+.presentation-hero {
+    min-height: 360px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 28px 18px;
+
+    border: 2px solid var(--orange);
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(5,12,25,.88),
+            rgba(20,30,50,.82)
+        ),
+        url("./banniére.jpeg") center/cover;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 20px rgba(255,121,0,.2),
+        inset 0 0 20px rgba(255,255,255,.03);
+}
+
+.presentation-logo {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.presentation-title {
     color: var(--yellow);
-    font-size: 19px;
-    letter-spacing: 3px;
-    text-align: left;
-    margin: 25px 5px 18px;
-
-    text-shadow:
-        0 0 10px var(--orange),
-        2px 2px 0 #000;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 18px;
 }
 
-/* CATÉGORIES */
+.presentation-text {
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
+    color: #eee;
+}
+
+.entrer-button {
+    width: 100%;
+    min-height: 60px;
+
+    padding: 15px;
+
+    border: 2px solid var(--orange);
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        var(--orange),
+        #a94700
+    );
+
+    color: white;
+    font-size: 17px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 18px rgba(255,121,0,.25);
+
+    transition: .2s;
+}
+
+.entrer-button:active {
+    transform: scale(.97);
+}
+
+/* ==========================================
+   CATÉGORIES
+========================================== */
 
 .categories {
     display: grid;
@@ -488,19 +301,20 @@ h1 {
 .category-btn {
     width: 100%;
     min-height: 135px;
+
     padding: 20px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border: 3px solid var(--orange);
-    border-radius: 28px;
+    border: 2px solid var(--orange);
+    border-radius: 25px;
 
     background:
         linear-gradient(
-            rgba(0,0,0,.22),
-            rgba(0,0,0,.22)
+            rgba(0,0,0,.30),
+            rgba(0,0,0,.30)
         ),
         url("./banniére.jpeg");
 
@@ -508,24 +322,24 @@ h1 {
     background-position: center;
 
     color: var(--yellow);
+
     font-size: clamp(18px, 5vw, 25px);
     text-align: center;
 
-    -webkit-text-stroke: 1px black;
-    text-shadow:
-        2px 2px 0 black,
-        -2px -2px 0 black,
-        0 0 10px black;
+    text-decoration: none;
 
     box-shadow:
         0 8px 25px rgba(0,0,0,.25),
         0 0 12px rgba(255,121,0,.18);
 
     transition: .2s;
+
+    cursor: pointer;
 }
 
 .category-btn:active {
     transform: scale(.97);
+
     box-shadow: 0 0 25px var(--orange);
 }
 
@@ -538,7 +352,9 @@ h1 {
     box-shadow: 0 0 25px var(--blue);
 }
 
-/* RÉSEAUX */
+/* ==========================================
+   RÉSEAUX
+========================================== */
 
 .networks {
     display: grid;
@@ -546,28 +362,34 @@ h1 {
     margin-top: 20px;
 }
 
-.product-video {
-    border: 1.5px solid var(--blue);
-    border-radius: 23px;
-
-    background: var(--glass);
-
-    backdrop-filter: blur(15px);
-
-    box-shadow: 0 0 15px rgba(8,123,213,.2);
-}
-
 .network-btn {
-    width: 100%;
     min-height: 80px;
     border-radius: 22px;
 }
 
-/* PANNEAUX ET CARTES */
+/* ==========================================
+   CATALOGUE
+========================================== */
+
+#products {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0,1fr));
+
+    gap: 13px;
+
+    margin-top: 18px;
+}
+
+/* ==========================================
+   CARTES
+========================================== */
 
 .product,
 .cart-row,
 .video-card {
+    min-width: 0;
+
     background: linear-gradient(
         145deg,
         rgba(20,39,71,.88),
@@ -575,8 +397,8 @@ h1 {
         rgba(38,23,13,.88)
     );
 
-    border: 1.5px solid rgba(255,121,0,.65);
-    border-radius: 24px;
+    border: 1.5px solid var(--border);
+    border-radius: 23px;
 
     padding: 16px 12px;
 
@@ -585,128 +407,85 @@ h1 {
     box-shadow:
         0 8px 22px rgba(0,0,0,.35),
         inset 0 0 15px rgba(255,255,255,.025);
-
-    animation: none;
 }
 
-/* GRILLE PRODUITS */
-
-#products {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 13px;
-    margin-top: 18px;
-}
-
-/* CARTES PRODUITS */
+/* PRODUITS */
 
 .product {
     min-height: 165px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+    align-items: stretch;
+
     gap: 14px;
+
     text-align: center;
+
+    transition: .2s;
 }
 
 .product:active {
     border-color: var(--yellow);
-    box-shadow: 0 0 18px rgba(255,121,0,.3);
 }
 
 /* PRIX */
 
 .price {
     color: var(--yellow);
+
     font-size: 21px;
 
-    text-shadow:
-        0 0 10px rgba(255,121,0,.45);
+    margin-top: 6px;
+
+    text-shadow: 0 0 10px rgba(255,121,0,.45);
 }
 
-/* QUANTITÉS */
+/* ==========================================
+   VIDÉOS DES CATÉGORIES
+========================================== */
 
-.qty {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
+.category-video {
+    grid-column: 1 / -1;
 
-/* BOUTONS DE QUANTITÉ */
-
-.qty button {
-    width: 43px;
-    height: 43px;
-
-    border: 1px solid var(--blue);
-    border-radius: 14px;
-
-    background: transparent;
-    color: white;
-    font-size: 20px;
-
-    box-shadow: none;
-    transition: .2s;
-}
-
-/* BOUTONS PRINCIPAUX */
-
-.primary {
     width: 100%;
-    padding: 17px;
 
-    border: 1px solid #ff9a42;
+    margin: 0 0 8px;
+
+    padding: 10px;
+
+    overflow: hidden;
+
+    border: 1.5px solid var(--blue);
     border-radius: 22px;
 
-    background: transparent;
-    color: white;
-    font-size: 16px;
+    background: rgba(5,10,20,.78);
 
-    box-shadow: none;
-    transition: .2s;
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 0 15px rgba(8,123,213,.2);
 }
 
-.primary:active {
-    transform: scale(.97);
-}
+.category-video video {
+    display: block;
 
-/* SUPPRESSION */
+    width: 100%;
 
-.remove {
-    background: var(--red);
-    border: 1px solid #ff5962;
-    border-radius: 12px;
-}
+    max-height: 300px;
 
-/* RETOUR */
+    object-fit: contain;
 
-.back {
-    color: var(--yellow);
-    padding: 13px 15px;
+    background: black;
 
-    background: rgba(255,121,0,.10);
-
-    border: 1px solid rgba(255,121,0,.4);
     border-radius: 15px;
 }
 
-/* PANIER */
-
-.cart-row {
-    padding: 18px 14px;
-    margin: 12px 0;
-}
-
-/* TOTAL */
-
-.total {
-    color: var(--yellow);
-    font-size: 24px;
-    text-align: center;
-    margin: 25px 0;
-
-    text-shadow: 0 0 12px var(--orange);
-}
-
-/* VIDÉOS */
+/* ==========================================
+   AUTRES VIDÉOS
+========================================== */
 
 .video-card {
     padding: 12px;
@@ -714,33 +493,174 @@ h1 {
 }
 
 .video-card video {
+    display: block;
+
+    width: 100%;
+    max-height: 520px;
+
+    aspect-ratio: 16 / 9;
+
+    object-fit: contain;
+
+    background: black;
+
     border-radius: 18px;
 }
 
-/* NAVIGATION FLOTTANTE */
+.video-name {
+    margin: 12px 2px 4px;
+}
+
+.video-empty {
+    text-align: center;
+    padding: 20px;
+    color: #ccc;
+}
+
+/* ==========================================
+   QUANTITÉS
+========================================== */
+
+.qty {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+}
+
+.qty button,
+.remove {
+    width: 43px;
+    height: 43px;
+
+    border: 1px solid var(--blue);
+    border-radius: 14px;
+
+    background: rgba(8,123,213,.16);
+
+    color: white;
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.qty button:active {
+    background: rgba(8,123,213,.45);
+    transform: scale(.92);
+}
+
+/* ==========================================
+   BOUTONS PRINCIPAUX
+========================================== */
+
+.primary {
+    width: 100%;
+
+    padding: 17px;
+
+    border: 1px solid rgba(255,154,66,.8);
+    border-radius: 20px;
+
+    background: rgba(255,121,0,.13);
+
+    color: white;
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.primary:active {
+    background: rgba(255,121,0,.3);
+    transform: scale(.97);
+}
+
+/* ==========================================
+   BOUTON RETOUR
+========================================== */
+
+.back {
+    color: var(--yellow);
+
+    padding: 13px 15px;
+
+    background: rgba(255,121,0,.10);
+
+    border: 1px solid rgba(255,121,0,.4);
+    border-radius: 15px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+/* ==========================================
+   PANIER
+========================================== */
+
+.cart-row {
+    padding: 18px 14px;
+    margin: 12px 0;
+}
+
+.remove {
+    background: rgba(224,25,36,.75);
+    border: 1px solid #ff5962;
+    border-radius: 12px;
+}
+
+.total {
+    color: var(--yellow);
+
+    font-size: 24px;
+
+    text-align: center;
+
+    margin: 25px 0;
+
+    text-shadow: 0 0 12px var(--orange);
+}
+
+.empty {
+    color: #ddd;
+    text-align: center;
+    padding: 25px;
+}
+
+/* ==========================================
+   NAVIGATION FLOTTANTE
+========================================== */
 
 nav {
     position: fixed;
 
     left: 50%;
-    right: auto;
     bottom: 12px;
 
     transform: translateX(-50%);
+
+    z-index: 5;
 
     width: calc(100% - 24px);
     max-width: 730px;
 
     display: flex;
+
     justify-content: space-around;
     align-items: center;
 
     gap: 12px;
+
     padding: 12px;
 
-    background: rgba(5,8,14,.95);
+    background: rgba(5,8,14,.82);
 
-    border: 2px solid var(--orange);
+    border: 1.5px solid var(--orange);
     border-radius: 27px;
 
     backdrop-filter: blur(20px);
@@ -752,6 +672,7 @@ nav {
 
 .navbtn {
     flex: 1;
+
     min-height: 55px;
 
     border: 1px solid rgba(255,121,0,.35);
@@ -760,7 +681,12 @@ nav {
     background: rgba(255,255,255,.04);
 
     color: white;
+
     font-size: 15px;
+
+    cursor: pointer;
+
+    transition: .2s;
 }
 
 .navbtn b {
@@ -772,16 +698,41 @@ nav {
     transform: scale(.96);
 }
 
-/* TEXTES VIDES */
+/* ==========================================
+   MENTIONS
+========================================== */
 
-.empty,
-.video-empty {
-    color: #ddd;
+.notice {
+    font-size: 11px;
+
+    line-height: 1.6;
+
     text-align: center;
-    padding: 25px;
+
+    color: #ccc;
+
+    margin: 28px 5px;
 }
 
-/* MOBILE */
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes aura {
+    0%,100% {
+        box-shadow: 0 0 8px rgba(255,121,0,.15);
+    }
+
+    50% {
+        box-shadow:
+            0 0 18px rgba(255,213,42,.3),
+            0 0 25px rgba(8,123,213,.2);
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
 
 @media(max-width:480px) {
 
@@ -806,107 +757,58 @@ nav {
         bottom: 9px;
         width: calc(100% - 20px);
     }
-    
-.category-video {
-  width: 100%;
-  margin: 15px 0;
-  overflow: hidden;
-  border-radius: 12px;
+
+    .category-video video {
+        max-height: 240px;
+    }
 }
 
-.category-video video {
-  display: block;
-  width: 100%;
-  max-height: 280px;
-  object-fit: cover;
-  border-radius: 12px;
-}
-/* PAGE DE PRÉSENTATION */
+@media(max-width:360px) {
 
-#presentation {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding-top: 12px;
-}
+    #products {
+        gap: 8px;
+    }
 
-.presentation-hero {
-    min-height: 360px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 28px 18px;
+    .product {
+        padding: 10px 7px;
+    }
 
-    border: 2px solid var(--orange);
-    border-radius: 28px;
+    .qty {
+        gap: 5px;
+    }
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(5,12,25,.88),
-            rgba(20,30,50,.82)
-        ),
-        url("./banniére.jpeg") center/cover;
-
-    box-shadow: 0 0 20px rgba(255,121,0,.2);
+    .qty button {
+        width: 36px;
+        height: 36px;
+    }
 }
 
-.presentation-logo {
-    font-size: 64px;
-    margin-bottom: 16px;
-}
-
-.presentation-title {
-    color: var(--yellow);
-    font-size: 28px;
-    text-align: center;
-    margin-bottom: 18px;
-}
-
-.presentation-text {
-    font-size: 15px;
-    line-height: 1.8;
-    text-align: center;
-}
-
-.entrer-button {
-    width: 100%;
-    min-height: 60px;
-    padding: 15px;
-
-    border: 2px solid var(--orange);
-    border-radius: 18px;
-
-    background: linear-gradient(
-        135deg,
-        var(--orange),
-        #a94700
-    );
-
-    color: white;
-    font-size: 17px;
-}
 </style>
 </head>
 
 <body>
 
-<!-- VIDÉO DE FOND -->
+<!-- ==========================================
+     VIDÉO DE FOND
+========================================== -->
 
 <video id="bg-video" autoplay muted loop playsinline preload="auto">
-  <source src="videos/blg-logo.MP4" type="video/mp4">
+    <source src="videos/blg-logo.MP4" type="video/mp4">
 </video>
 
 <main>
-  <header class="welcome-header">
 
-    <h1 class="titre-site" id="welcome-title">
+<!-- ==========================================
+     HEADER
+========================================== -->
+
+<header class="welcome-header">
+
+    <h1 id="welcome-title">
         BIENVENUE
     </h1>
 
-    <p id="telegram-name" class="telegram-name">
+    <p class="telegram-name">
         SUR DBZ SOCIAL CLUB 19
     </p>
 
@@ -916,9 +818,9 @@ nav {
 
 </header>
 
-<!-- =================================
-     BIENVENUE TELEGRAM
-================================= -->
+<!-- ==========================================
+     PRÉSENTATION
+========================================== -->
 
 <section id="presentation">
 
@@ -934,157 +836,224 @@ nav {
 
         <p class="presentation-text">
             BIENVENUE DANS NOTRE UNIVERS.
+
             <br><br>
+
             Découvrez notre boutique et explorez
             les différentes catégories.
+
             <br><br>
+
             La qualité est notre priorité.
         </p>
 
     </div>
 
-    <button class="entrer-button"
-            onclick="entrerBoutique()">
+    <button
+        class="entrer-button"
+        onclick="entrerBoutique()">
+
         ENTRER DANS LE SHOP →
+
     </button>
 
 </section>
-<!-- ACCUEIL -->
 
-<section id="home"  class="hidden">
+<!-- ==========================================
+     ACCUEIL
+========================================== -->
 
-<header>
-    <p class="welcome-text">🥷 Bienvenue Sayans 🥷</p>
+<section id="home" class="hidden">
 
-    <h1 id="telegram-name">
-        VISITEUR
-    </h1>
-</header>
+    <header>
 
-  <div class="section-title">
-    CHOISIS TA CATÉGORIE
-  </div>
+        <p class="welcome-text">
+            🥷 Bienvenue Sayans 🥷
+        </p>
 
-  <div class="categories">
+        <h1 id="home-telegram-name">
+            VISITEUR
+        </h1>
 
-<button class="category-btn blue" onclick="show('networkPage')">
-  🔵 NOS RÉSEAUX 🔵
-</button>
+    </header>
 
-    <button class="category-btn"
-    onclick="showCategory('🫒 TOP MOUSSEUX 🫒')">
-      🫒 TOP MOUSSEUX 🫒
-    </button>
+    <div class="section-title">
+        CHOISIS TA CATÉGORIE
+    </div>
 
-    <button class="category-btn"
-    onclick="showCategory('🦂 DRYSIFT / FILTRÉ 🦂')">
-      🦂 DRYSIFT / FILTRÉ 🦂
-    </button>
+    <div class="categories">
 
-    <button class="category-btn"
-    onclick="showCategory('🌱 CALIWEED 🌱')">
-      🌱 CALIWEED 🌱
-    </button>
+        <button
+            class="category-btn blue"
+            onclick="show('networkPage')">
 
-  </div>
+            🔵 NOS RÉSEAUX 🔵
+
+        </button>
+
+        <button
+            class="category-btn"
+            onclick="showCategory('🫒 TOP MOUSSEUX 🫒')">
+
+            🫒 TOP MOUSSEUX 🫒
+
+        </button>
+
+        <button
+            class="category-btn"
+            onclick="showCategory('🦂 DRYSIFT / FILTRÉ 🦂')">
+
+            🦂 DRYSIFT / FILTRÉ 🦂
+
+        </button>
+
+        <button
+            class="category-btn"
+            onclick="showCategory('🌱 CALIWEED 🌱')">
+
+            🌱 CALIWEED 🌱
+
+        </button>
+
+    </div>
 
 </section>
 
-<!-- PAGE RÉSEAUX -->
+<!-- ==========================================
+     RÉSEAUX
+========================================== -->
+
 <section id="networkPage" class="hidden">
 
-  <button class="back" onclick="goHome()">
-    ‹ RETOUR
-  </button>
+    <button class="back" onclick="goHome()">
+        ‹ RETOUR
+    </button>
 
-  <div class="section-title">
-    🔵 NOS RÉSEAUX 🔵
-  </div>
+    <div class="section-title">
+        🔵 NOS RÉSEAUX 🔵
+    </div>
 
-  <div class="networks">
+    <div class="networks">
 
-    <a class="category-btn blue network-btn" href="https://t.me/+AvKneA-itAQyZDE0" target="_blank">
-      🎥 CANAL VIDÉOS 🎥
-    </a>
+        <a
+            class="category-btn blue network-btn"
+            href="https://t.me/+AvKneA-itAQyZDE0"
+            target="_blank"
+            rel="noopener noreferrer">
 
-   <a class="category-btn blue network-btn" href="https://t.me/blgindustry1" target="_blank">
-      🛩️ TELEGRAM 🛩️
-    </a>
+            🎥 CANAL VIDÉOS 🎥
 
-    <a class="category-btn blue network-btn" href="https://snapchat.com/t/rJXHRdnx" target="_blank">
-      👻 SNAPCHAT 👻
-    </a>
+        </a>
 
-    <a class="category-btn blue network-btn" href="https://signal.me/#eu/kwWIVYSKRfC727gP65ZSM51EecEOfLLWbAQ-ib5Rm0MFIX88jzpBubpN_9BIf2yv" target="_blank">
-      🔐 SIGNAL 🔐
-    </a>
-    
-    <a class="category-btn blue network-btn" href="https://tatohome.org/joinchat/UNZw5hnROmo_XOavS_PoIg" target="_blank">
-    💬 TATO TALK 💬
-    </a>
-  </div>
+        <a
+            class="category-btn blue network-btn"
+            href="https://t.me/blgindustry1"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            🛩️ TELEGRAM 🛩️
+
+        </a>
+
+        <a
+            class="category-btn blue network-btn"
+            href="https://snapchat.com/t/rJXHRdnx"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            👻 SNAPCHAT 👻
+
+        </a>
+
+        <a
+            class="category-btn blue network-btn"
+            href="https://signal.me/#eu/kwWIVYSKRfC727gP65ZSM51EecEOfLLWbAQ-ib5Rm0MFIX88jzpBubpN_9BIf2yv"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            🔐 SIGNAL 🔐
+
+        </a>
+
+        <a
+            class="category-btn blue network-btn"
+            href="https://tatohome.org/joinchat/UNZw5hnROmo_XOavS_PoIg"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            💬 TATO TALK 💬
+
+        </a>
+
+    </div>
 
 </section>
 
-<!-- CATALOGUE -->
+<!-- ==========================================
+     CATALOGUE
+========================================== -->
 
 <section id="catalog" class="hidden">
 
-  <button class="back" onclick="goHome()">
-    ‹ RETOUR
-  </button>
+    <button class="back" onclick="goHome()">
+        ‹ RETOUR
+    </button>
 
-  <div class="section-title" id="catTitle"></div>
+    <div class="section-title" id="catTitle"></div>
 
-  <div id="products"></div>
+    <div id="products"></div>
 
 </section>
 
-<!-- PANIER -->
+<!-- ==========================================
+     PANIER
+========================================== -->
 
 <section id="cart" class="hidden">
 
-  <button class="back" onclick="goHome()">
-    ‹ RETOUR À LA BOUTIQUE
-  </button>
+    <button class="back" onclick="goHome()">
+        ‹ RETOUR À LA BOUTIQUE
+    </button>
 
-  <div class="section-title">
-    MON PANIER
-  </div>
+    <div class="section-title">
+        MON PANIER
+    </div>
 
-  <div id="cartItems"></div>
+    <div id="cartItems"></div>
 
-  <div class="total" id="total"></div>
-  
- </div>
+    <div class="total" id="total"></div>
 
 </section>
 
 <p class="notice">
-  Informations et conformité des produits à vérifier.
-  Vente réservée aux adultes.
+    Informations et conformité des produits à vérifier.
+    Vente réservée aux adultes.
 </p>
 
 </main>
 
-<!-- NAVIGATION -->
+<!-- ==========================================
+     NAVIGATION
+========================================== -->
 
 <nav>
 
-  <button class="navbtn" onclick="goHome()">
-    🏬 <b>SHOP</b>
-  </button>
+    <button class="navbtn" onclick="goHome()">
+        🏬 <b>SHOP</b>
+    </button>
 
-  <button class="navbtn" onclick="showCart()">
-    🛒 <b>COMMANDE</b>
-    (<span id="cartCount">0</span>)
-  </button>
+    <button class="navbtn" onclick="showCart()">
+        🛒 <b>COMMANDE</b>
+        (<span id="cartCount">0</span>)
+    </button>
 
 </nav>
 
 <script>
 
-/* IDENTITÉ TELEGRAM */
+/* ==========================================
+   TELEGRAM
+========================================== */
 
 const tg = window.Telegram?.WebApp;
 
@@ -1095,137 +1064,95 @@ if (tg) {
 
 const telegramUser = tg?.initDataUnsafe?.user;
 
-const nameElement = document.getElementById("telegram-name");
+const homeName = document.getElementById('home-telegram-name');
 
-if (telegramUser && nameElement) {
+if (telegramUser && homeName) {
 
     const fullName = [
         telegramUser.first_name,
         telegramUser.last_name
-    ].filter(Boolean).join(" ");
+    ].filter(Boolean).join(' ');
 
-    nameElement.textContent =
-        fullName || telegramUser.username || "VISITEUR";
+    homeName.textContent =
+        fullName || telegramUser.username || 'VISITEUR';
 
 }
 
-/* =================================
-   CATALOGUE
-================================= */
+/* ==========================================
+   DONNÉES DU CATALOGUE
+========================================== */
 
 const data = {
 
-  '🫒 TOP MOUSSEUX 🫒': [
-    {w:'3,3g',p:20},
-    {w:'10 g',p:60},
-    {w:'25 g',p:140},
-    {w:'50 g',p:240},
-    {w:'100g',p:380}
-  ],
+    '🫒 TOP MOUSSEUX 🫒': [
+        {w:'3,3g',p:20},
+        {w:'10 g',p:60},
+        {w:'25 g',p:140},
+        {w:'50 g',p:240},
+        {w:'100g',p:380}
+    ],
 
-  '🦂 DRYSIFT / FILTRÉ 🦂': [
-    {w:'2g',p:20},
-    {w:'6g',p:50},
-    {w:'10g',p:90},
-    {w:'25g',p:220},
-    {w:'50g',p:380},
-    {w:'100g',p:500}
-  ],
+    '🦂 DRYSIFT / FILTRÉ 🦂': [
+        {w:'2g',p:20},
+        {w:'6g',p:50},
+        {w:'10g',p:90},
+        {w:'25g',p:220},
+        {w:'50g',p:380},
+        {w:'100g',p:500}
+    ],
 
-  '🌱 CALIWEED 🌱': [
-    {w:'≈3g',p:20},
-    {w:'6g',p:40},
-    {w:'10g',p:70},
-    {w:'25g',p:240},
-    {w:'50g',p:350},
-    {w:'100g',p:400}
-  ]
+    '🌱 CALIWEED 🌱': [
+        {w:'≈3g',p:20},
+        {w:'6g',p:40},
+        {w:'10g',p:70},
+        {w:'25g',p:240},
+        {w:'50g',p:350},
+        {w:'100g',p:400}
+    ]
 
 };
 
-/* =================================
-   VIDÉOS
-================================= */
+/* ==========================================
+   VIDÉOS DES CATÉGORIES
+========================================== */
 
-const productVideos = [
+const categoryVideos = {
 
-  {
-    title:'🦂 Filtré 90u 🦂',
-    subtitle:'🍬 Gelato41 🏔️ MMF',
-    src:'videos/Gelato41.MP4'
-  },
+    '🫒 TOP MOUSSEUX 🫒': {
+        title:'Vidéo TOP MOUSSEUX',
+        src:'videos/Sold Out BLG.MP4'
+    },
 
-  {
-    title:'Restock en cours',
-    subtitle:'Sold Out',
-    src:'videos/Sold Out BLG.MP4'
-  }
+    '🦂 DRYSIFT / FILTRÉ 🦂': {
+        title:'Vidéo DRYSIFT / FILTRÉ',
+        src:'videos/Gelato41.MP4'
+    },
 
-];
+    '🌱 CALIWEED 🌱': {
+        title:'Vidéo CALIWEED',
+        src:'videos/Sold Out BLG.MP4'
+    }
 
-function renderVideos() {
+};
 
-  const box = document.getElementById('videoGallery');
-
-  if (!box) return;
-
-  if (!productVideos.length) {
-    box.innerHTML = `
-      <div class="video-empty">
-        Les vidéos arriveront ici.
-      </div>
-    `;
-    return;
-  }
-
-  box.innerHTML = productVideos.map(v => `
-
-    <article class="video-card">
-
-      <video controls playsinline preload="metadata">
-        <source src="${v.src}" type="video/mp4">
-        Ton navigateur ne peut pas lire cette vidéo.
-      </video>
-
-      <div class="video-name">${v.title}</div>
-      <div>${v.subtitle}</div>
-
-    </article>
-
-  `).join('');
-
-}
-
-function toggleVideos() {
-
-  const gallery = document.getElementById('videoGallery');
-
-  gallery.classList.toggle('hidden');
-
-  if (!gallery.classList.contains('hidden')) {
-    renderVideos();
-  }
-
-}
-
-
-/* =================================
+/* ==========================================
    PANIER
-================================= */
+========================================== */
 
 let cart = {};
 
 const euro = n => n.toLocaleString('fr-FR', {
-  style:'currency',
-  currency:'EUR',
-  maximumFractionDigits:0
+    style:'currency',
+    currency:'EUR',
+    maximumFractionDigits:0
 });
 
-/* =================================
+/* ==========================================
    NAVIGATION
-================================= */
+========================================== */
 
 function show(id) {
+
     [
         'presentation',
         'home',
@@ -1233,259 +1160,345 @@ function show(id) {
         'cart',
         'networkPage'
     ].forEach(x => {
+
         document.getElementById(x)
             .classList.toggle('hidden', x !== id);
+
     });
+
+    window.scrollTo({
+        top:0,
+        behavior:'smooth'
+    });
+
 }
 
 function goHome() {
-  show('home');
+    show('home');
 }
 
-/* =================================
-   CATÉGORIES
-================================= */
+/* ==========================================
+   ENTRER DANS LA BOUTIQUE
+========================================== */
 
-// Vidéos associées aux catégories
-const categoryVideos = {
-  '🫒 TOP MOUSSEUX 🫒': {
-    title: 'Vidéo TOP MOUSSEUX',
-    src: 'videos/Sold Out BLG.MP4'
-  },
+function entrerBoutique() {
 
-  '🦂 DRYSIFT / FILTRÉ 🦂': {
-    title: 'Vidéo DRYSIFT / FILTRÉ',
-    src: 'videos/Gelato41.mp4'
-  },
+    show('home');
 
-  '🌱 CALIWEED 🌱': {
-    title: 'Vidéo CALIWEED',
-    src: 'videos/Sold Out BLG.MP4'
-  }
-};
+}
 
+/* ==========================================
+   AFFICHAGE CATÉGORIE
+========================================== */
 
-// Affichage de la catégorie
 function showCategory(name) {
-  if (!data[name]) return;
 
-  show('catalog');
+    if (!data[name]) return;
 
-  document.getElementById('catTitle').textContent = name;
+    show('catalog');
 
-  const video = categoryVideos[name];
+    document.getElementById('catTitle').textContent = name;
 
-  const videoHTML = video ? `
-    <div class="category-video">
-      <video controls playsinline preload="metadata">
-        <source src="${video.src}" type="video/mp4">
-        Ton navigateur ne peut pas lire cette vidéo.
-      </video>
-    </div>
-  ` : '';
+    const video = categoryVideos[name];
 
-  document.getElementById('products').innerHTML = `
-    ${videoHTML}
+    const videoHTML = video ? `
 
-    ${data[name].map((x, i) => `
-      <div class="product">
-        <div>
-          <b>${x.w}</b>
-          <div class="price">${euro(x.p)}</div>
+        <div class="category-video">
+
+            <video
+                controls
+                playsinline
+                preload="metadata">
+
+                <source
+                    src="${video.src}"
+                    type="video/mp4">
+
+                Ton navigateur ne peut pas lire cette vidéo.
+
+            </video>
+
         </div>
 
-        <div class="qty">
-          <button onclick="change('${name}',${i},-1)">−</button>
-          <span id="q-${i}">${cart[name+'|'+i] || 0}</span>
-          <button onclick="change('${name}',${i},1)">+</button>
-        </div>
-      </div>
-    `).join('')}
-  `;
+    ` : '';
+
+    document.getElementById('products').innerHTML = `
+
+        ${videoHTML}
+
+        ${data[name].map((x,i) => `
+
+            <div class="product">
+
+                <div>
+
+                    <b>${x.w}</b>
+
+                    <div class="price">
+                        ${euro(x.p)}
+                    </div>
+
+                </div>
+
+                <div class="qty">
+
+                    <button
+                        onclick="change('${name}',${i},-1)"
+                        aria-label="Diminuer la quantité">
+
+                        −
+
+                    </button>
+
+                    <span id="q-${i}">
+                        ${cart[name+'|'+i] || 0}
+                    </span>
+
+                    <button
+                        onclick="change('${name}',${i},1)"
+                        aria-label="Augmenter la quantité">
+
+                        +
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `).join('')}
+
+    `;
+
 }
 
-/* =================================
-   QUANTITÉS
-================================= */
+/* ==========================================
+   MODIFICATION DES QUANTITÉS
+========================================== */
 
 function change(name,i,d) {
 
-  const key = name+'|'+i;
+    const key = name+'|'+i;
 
-  cart[key] = Math.max(0,(cart[key] || 0)+d);
+    cart[key] = Math.max(
+        0,
+        (cart[key] || 0) + d
+    );
 
-  if (!cart[key]) delete cart[key];
+    if (!cart[key]) {
+        delete cart[key];
+    }
 
-  const quantity = document.getElementById('q-'+i);
+    const quantity = document.getElementById('q-'+i);
 
-  if (quantity) {
-    quantity.textContent = cart[key] || 0;
-  }
+    if (quantity) {
+        quantity.textContent = cart[key] || 0;
+    }
 
-  updateCount();
+    updateCount();
 
 }
 
-/* =================================
-   COMPTEUR
-================================= */
+/* ==========================================
+   COMPTEUR PANIER
+========================================== */
 
 function updateCount() {
 
-  document.getElementById('cartCount').textContent =
-    Object.values(cart).reduce((a,b) => a+b,0);
+    const count = Object.values(cart)
+        .reduce((a,b) => a+b,0);
+
+    document.getElementById('cartCount')
+        .textContent = count;
 
 }
 
-/* =================================
-   PANIER
-================================= */
+/* ==========================================
+   AFFICHAGE PANIER
+========================================== */
 
 function showCart() {
 
-  show('cart');
+    show('cart');
 
-  let total = 0;
+    let total = 0;
 
-  const entries = Object.entries(cart);
+    const entries = Object.entries(cart);
 
-  document.getElementById('cartItems').innerHTML =
+    document.getElementById('cartItems').innerHTML =
 
-  entries.length ? entries.map(([key,q]) => {
+    entries.length ? entries.map(([key,q]) => {
 
-    const [name,index] = key.split('|');
+        const [name,index] = key.split('|');
 
-    const item = data[name][Number(index)];
+        const item = data[name][Number(index)];
 
-    const sum = item.p*q;
+        const sum = item.p*q;
 
-    total += sum;
+        total += sum;
 
-    return `
+        return `
 
-      <div class="cart-row">
+            <div class="cart-row">
 
-        <div>
-          <b>${name} · ${item.w}</b>
-          <div class="price">${euro(item.p)} / unité</div>
-        </div>
+                <div>
 
-        <div class="qty">
+                    <b>${name} · ${item.w}</b>
 
-          <button onclick="cartChange('${key}',-1)">−</button>
+                    <div class="price">
+                        ${euro(item.p)} / unité
+                    </div>
 
-          <span>${q}</span>
+                </div>
 
-          <button onclick="cartChange('${key}',1)">+</button>
+                <div class="qty">
 
-        </div>
+                    <button onclick="cartChange('${key}',-1)">
+                        −
+                    </button>
 
-        <div style="display:flex;justify-content:space-between;margin-top:12px">
-          <b>${euro(sum)}</b>
+                    <span>${q}</span>
 
-          <button class="remove" onclick="removeItem('${key}')">×</button>
-        </div>
+                    <button onclick="cartChange('${key}',1)">
+                        +
+                    </button>
 
-      </div>
+                </div>
 
-    `;
+                <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    margin-top:12px;
+                ">
 
-  }).join('') :
+                    <b>${euro(sum)}</b>
 
-  '<div class="empty">Ton panier est vide pour le moment.</div>';
+                    <button
+                        class="remove"
+                        onclick="removeItem('${key}')">
 
-  document.getElementById('total').textContent =
-    entries.length ? 'TOTAL : '+euro(total) : '';
+                        ×
 
-  if (entries.length) {
+                    </button>
 
-    document.getElementById('cartItems').innerHTML += `
-      <button class="primary" onclick="sendOrderTelegram()">
-        🥷 ENVOYER MA COMMANDE 🥷
-      </button>
-    `;
+                </div>
 
-  }
+            </div>
 
-}
+        `;
 
-/* =================================
-   ENVOI TELEGRAM
-================================= */
+    }).join('') :
 
-function sendOrderTelegram() {
+    '<div class="empty">Ton panier est vide pour le moment.</div>';
 
-  const entries = Object.entries(cart);
+    document.getElementById('total').textContent =
+        entries.length ? 'TOTAL : '+euro(total) : '';
 
-  if (!entries.length) {
-    alert('Ton panier est vide !');
-    return;
-  }
+    if (entries.length) {
 
-  let message = '🥷 Commande DBZ Social Club 🥷\n\n';
+        document.getElementById('cartItems').innerHTML += `
 
-  let total = 0;
+            <button
+                class="primary"
+                onclick="sendOrderTelegram()">
 
-  entries.forEach(([key,q]) => {
+                🥷 ENVOYER MA COMMANDE 🥷
 
-    const [name,index] = key.split('|');
+            </button>
 
-    const item = data[name][Number(index)];
+        `;
 
-    const sum = item.p*q;
-
-    total += sum;
-
-    message += `${name}\n`;
-    message += `${item.w} x ${q} = ${euro(sum)}\n\n`;
-
-  });
-
-  message += `TOTAL : ${euro(total)}`;
-
-  const url = 'https://t.me/blgindustry1?text='+
-    encodeURIComponent(message);
-
-  window.open(url,'_blank');
+    }
 
 }
 
-/* =================================
-   MODIFICATION PANIER
-================================= */
+/* ==========================================
+   MODIFICATION DEPUIS LE PANIER
+========================================== */
 
 function cartChange(key,d) {
 
-  cart[key] = Math.max(0,cart[key]+d);
+    cart[key] = Math.max(
+        0,
+        (cart[key] || 0) + d
+    );
 
-  if (!cart[key]) delete cart[key];
+    if (!cart[key]) {
+        delete cart[key];
+    }
 
-  updateCount();
+    updateCount();
 
-  showCart();
+    showCart();
 
 }
 
-/* =================================
-   SUPPRESSION
-================================= */
+/* ==========================================
+   SUPPRESSION ARTICLE
+========================================== */
 
 function removeItem(key) {
 
-  delete cart[key];
+    delete cart[key];
 
-  updateCount();
+    updateCount();
 
-  showCart();
+    showCart();
 
 }
-function entrerBoutique() {
-    show('home');
 
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
+/* ==========================================
+   ENVOI TELEGRAM
+========================================== */
+
+function sendOrderTelegram() {
+
+    const entries = Object.entries(cart);
+
+    if (!entries.length) {
+
+        alert('Ton panier est vide !');
+
+        return;
+
+    }
+
+    let message = '🥷 Commande DBZ Social Club 🥷\n\n';
+
+    let total = 0;
+
+    entries.forEach(([key,q]) => {
+
+        const [name,index] = key.split('|');
+
+        const item = data[name][Number(index)];
+
+        const sum = item.p*q;
+
+        total += sum;
+
+        message += `${name}\n`;
+        message += `${item.w} x ${q} = ${euro(sum)}\n\n`;
+
     });
+
+    message += `TOTAL : ${euro(total)}`;
+
+    const url =
+        'https://t.me/blgindustry1?text='+
+        encodeURIComponent(message);
+
+    if (tg?.openTelegramLink) {
+
+        tg.openTelegramLink(url);
+
+    } else {
+
+        window.open(url,'_blank');
+
+    }
+
 }
 
 </script>
