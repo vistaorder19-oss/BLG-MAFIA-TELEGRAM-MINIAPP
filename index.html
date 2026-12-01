@@ -1545,25 +1545,7 @@ window.addEventListener('load', async () => {
         console.log("Lecture automatique bloquée par le navigateur.");
     }
 });
-const music = document.getElementById('background-music');
 
-music.volume = 0.20;
-
-async function startMusic() {
-    try {
-        await music.play();
-        document.removeEventListener('click', startMusic);
-        document.removeEventListener('touchstart', startMusic);
-    } catch (error) {
-        console.log("Lecture impossible pour le moment.");
-    }
-}
-
-window.addEventListener('load', () => {
-    startMusic();
-    document.addEventListener('click', startMusic);
-    document.addEventListener('touchstart', startMusic);
-});
 </script>
 
 </body>
