@@ -1486,24 +1486,21 @@ function sendOrderTelegram() {
     const entries = Object.entries(cart);
 
     if (!entries.length) {
-
         alert('Ton panier est vide !');
-
         return;
-
     }
 
     let message = '🥷 Commande DBZ Social Club 🥷\n\n';
 
     let total = 0;
 
-    entries.forEach(([key,q]) => {
+    entries.forEach(([key, q]) => {
 
-        const [name,index] = key.split('|');
+        const [name, index] = key.split('|');
 
         const item = data[name][Number(index)];
 
-        const sum = item.p*q;
+        const sum = item.p * q;
 
         total += sum;
 
@@ -1514,18 +1511,12 @@ function sendOrderTelegram() {
 
     message += `TOTAL : ${euro(total)}`;
 
-    const url =
-        'https://t.me/@blgindustry1?text='+
-        encodeURIComponent(message);
+    const url = 'https://t.me/blgindustry1?text=' + encodeURIComponent(message);
 
     if (tg?.openTelegramLink) {
-
         tg.openTelegramLink(url);
-
     } else {
-
-        window.open(url,'_blank');
-
+        window.open(url, '_blank');
     }
 
 }
