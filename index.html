@@ -1538,7 +1538,7 @@ function sendOrderTelegram() {
 
     message += `TOTAL : ${euro(total)}`;
 
-    const url = 'https://t.me/share/url?url=&text=' + encodeURIComponent(message);
+    const url = 'https://t.me/blgindustry1?text=' + encodeURIComponent(message);
 
     if (tg?.openTelegramLink) {
         tg.openTelegramLink(url);
